@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FiSearch, FiHeart, FiMapPin } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLang } from "../lang";
-import { askOnWhatsApp, designs, kinds, shop } from "../data";
+import { askOnWhatsApp, kinds, shop } from "../data";
 import Motif from "./Motif";
 
 export default function Header({ show, saved }) {
@@ -14,7 +14,7 @@ export default function Header({ show, saved }) {
     show({ query: query.trim() });
   };
 
-  const savedNames = designs.filter((d) => saved.includes(d.reel)).map((d) => `- ${d.en}: https://www.instagram.com/subhnarayanjewellers/reel/${d.reel}/`);
+  const savedNames = saved.map((d) => [`- ${d.en}`, d.video].filter(Boolean).join(": "));
   const savedHref = saved.length
     ? askOnWhatsApp(`Namaste Subh Narayan Jewellers! I'd like the price and availability of:\n${savedNames.join("\n")}`)
     : "#designs";

@@ -8,6 +8,10 @@ export const shop = {
   mapEmbed: "https://www.google.com/maps?cid=13588019964455296338&output=embed",
 };
 
+// Paste the Google Sheet share link here to manage designs from the sheet.
+// While it is empty, the site shows the built-in list below.
+export const sheetLink = "";
+
 export const bartan = {
   phone: "94504 40078",
   tel: "+919450440078",
